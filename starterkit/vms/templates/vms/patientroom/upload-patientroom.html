@@ -1,0 +1,21 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block title %}{% translate "Add Patient Room" %}{% endblock %}
+
+{% block content %}
+
+    <h1>Upload Patient Data</h1>
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+
+{% endblock content %}

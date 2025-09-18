@@ -1,0 +1,153 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block title %}{% translate "Add Patient Room" %}{% endblock %}
+
+{% block content %}
+
+<!--begin::Modal - New Visitor-->
+<div class="" tabindex="-1" aria-hidden="true">
+    <!--begin::Modal dialog-->
+    <div class="modal-dialog modal-dialog-centered mw-800px">
+        <!--begin::Modal content-->
+        <div class="modal-content rounded">
+            <!--begin::Modal header-->
+                <div class="modal-header pb-0 border-0 justify-content-end">
+                    <!--begin::Close-->
+                    <div class="btn btn-sm btn-icon btn-active-color-primary" data-bs-dismiss="modal">
+                        <i class="ki-outline ki-cross fs-1"></i>
+                    </div>
+                    <!--end::Close-->
+                </div>
+            <!--begin::Modal body-->
+                <div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
+                <!--begin:Form-->
+                <form class="form"  action="{% url 'vms:add-patient-room' %}" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <!--begin::Heading-->
+                    <div class="mb-13 text-center">
+                        <!--begin::Title-->
+                        <h1 class="mb-3">Update Patient Room</h1>
+                        <!--end::Title-->
+                        <!--begin::Description-->
+                        <div class="text-muted fw-semibold fs-5">If you need more info, please call Etx 8880.</div>
+                        <!--end::Description-->
+                    </div>
+                    <!--end::Heading-->
+                    <!--begin::Input group-->
+                    <div class="row g-9 mb-8">
+                        <div class="col-md-4 fv-row fv-row">
+                            <!--begin::Label-->
+                            <label class="d-flex align-items-center fs-6 fw-semibold mb-2">
+                                <span class="required">Location</span>
+                                </span>
+                            </label>
+                            <!--end::Label-->
+                            {{ form.location }}
+                        </div>
+                        <div class="col-md-4 fv-row fv-row">
+                            <!--begin::Label-->
+                            <label class="d-flex align-items-center fs-6 fw-semibold mb-2">
+                                <span class="required">Floor</span>
+                            </label>
+                            <!--end::Label-->
+                            {{ form.floor }}
+                        </div>
+                        <div class="col-md-4 fv-row fv-row">
+                            <!--begin::Label-->
+                            <label class="d-flex align-items-center fs-6 fw-semibold mb-2">
+                                <span class="required">Room Number</span>
+                            </label>
+                            <!--end::Label-->
+                            {{ form.room_number }}
+                        </div>
+                    </div>
+                    <!--end::Input group-->
+                    <!--begin::Input group-->
+                    <div class="row g-9 mb-8">
+                        <!--begin::Col-->
+                        <div class="col-md-4 fv-row">
+                            <label class="required fs-6 fw-semibold mb-2">Room Type</label>
+                            {{ form.room_type }}
+                        </div>
+                        <!--end::Col-->
+                        <!--begin::Col-->
+                        <div class="col-md-4 fv-row">
+                            <label class="required fs-6 fw-semibold mb-2">Room Unit</label>
+                            {{ form.room_unit }}
+                        </div>
+                        <!--end::Col-->
+                        <!--begin::Col-->
+                        <div class="col-md-4 fv-row">
+                            <label class="required fs-6 fw-semibold mb-2">Room Status</label>
+                            {{ form.room_status }}
+                        </div>
+                        <!--end::Col-->
+                    </div>
+                        <!--end::Col-->
+                        <!--end::Input group-->
+                    <!--begin::Input group-->
+                    <div class="row g-9 mb-8">
+                        <!--begin::Col-->
+                        <div class="col-md-6 fv-row">
+                            <label class="fs-6 fw-semibold mb-2">Patient MRN</label>
+                            {{ form.patient_MRN }}
+                        </div>
+                        <!--end::Col-->
+                        <!--begin::Col-->
+                        <div class="col-md-6 fv-row">
+                            <label class="fs-6 fw-semibold mb-2">Patient Name</label>
+                            {{ form.patient_name }}
+                        </div>
+                        <!--end::Col-->
+                    </div>
+                    <!--end::Input group-->
+                    <!--begin::Input group-->
+                    <div class="row g-9 mb-8">
+                        <!--begin::Col-->
+                        <div class="col-md-4 fv-row">
+                            <label class="fs-6 fw-semibold mb-2">Patient Age</label>
+                            {{ form.patient_age }}
+                        </div>
+                        <!--end::Col-->
+                        <!--begin::Col-->
+                        <div class="col-md-4 fv-row">
+                            <label class="fs-6 fw-semibold mb-2">Patient Nationality</label>
+                            {{ form.nationality}}
+                        </div>
+                        <!--end::Col-->
+                        <!--begin::Col-->
+                        <div class="col-md-4 fv-row">
+                            <label class="fs-6 fw-semibold mb-2">Visitors Allowed</label>
+                            {{ form.visitor_allowed }}
+                        </div>
+                        <!--end::Col-->
+                    </div>
+                    <!--end::Input group-->
+                    <!--begin::Input group-->
+                    <div class="row g-9 mb-8">
+                        <!--begin::Col-->
+                        <div class="col-md-12 fv-row">
+                            <label class="fs-6 fw-semibold mb-2">Patient Remarks</label>
+                            {{ form.patient_remarks }}
+                        </div>
+                        <!--end::Col-->
+                    </div>
+                    <!--end::Input group-->
+
+                    <div class="text-center">
+                        <a href="{% url 'vms:patient-home' %}" class="btn btn-light btn-active-light-danger me-2">Discard</a>
+                        <button type="submit" class="btn btn-primary">Create Patient Room</button>
+                    </div>
+                </form>
+                <!--end:Form-->
+                </div>
+        </div>
+        <!--end::Modal content-->
+    </div>
+    <!--end::Modal dialog-->
+</div>
+
+
+{% endblock content %}

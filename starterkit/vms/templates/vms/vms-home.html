@@ -1,0 +1,127 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block title %}{% translate "VMS Home" %}{% endblock %}
+
+{% block content %}
+
+<div class="min-h-800px mt-5">
+<h1>Vsitor Details</h1>
+<!--begin::Row-->
+<div class="row g-5 g-xl-8">
+    <div class="col-xl-2">
+        <!--begin::Statistics Widget 5-->
+        <a href="{% url 'vms:caretaker' %}" class="card bg-primary hoverable card-xl-stretch mb-xl-8">
+            <!--begin::Body-->
+            <div class="card-body">
+                <i class="ki-outline ki-chart-simple text-white fs-2x ms-n1"></i>
+                <div class="text-white fw-bold fs-2 mb-2 mt-5">Patient Caretaker</div>
+                <div class="fw-semibold text-white">Checkin Caretaker List</div>
+            </div>
+            <!--end::Body-->
+        </a>
+        <!--end::Statistics Widget 5-->
+    </div>
+    <div class="col-xl-2">
+        <!--begin::Statistics Widget 5-->
+        <a href="{% url 'vms:caretaker' %}" class="card bg-success hoverable card-xl-stretch mb-xl-8">
+            <!--begin::Body-->
+            <div class="card-body">
+                <i class="ki-outline ki-chart-simple text-white fs-2x ms-n1"></i>
+                <div class="text-white fw-bold fs-2 mb-2 mt-5">Patient Caretaker</div>
+                <div class="fw-semibold text-white">All Caretaker List</div>
+            </div>
+            <!--end::Body-->
+        </a>
+        <!--end::Statistics Widget 5-->
+    </div>
+    <div class="col-xl-2">
+        <!--begin::Statistics Widget 5-->
+        <a href="{% url 'vms:patient-visitor' %}" class="card bg-primary hoverable card-xl-stretch mb-xl-8">
+            <!--begin::Body-->
+            <div class="card-body">
+                <i class="ki-outline ki-briefcase text-white fs-2x ms-n1"></i>
+                <div class="text-white fw-bold fs-2 mb-2 mt-5">Patient Visitor</div>
+                <div class="fw-semibold text-white">All Visitor List</div>
+            </div>
+            <!--end::Body-->
+        </a>
+        <!--end::Statistics Widget 5-->
+    </div>
+    <div class="col-xl-2">
+        <!--begin::Statistics Widget 5-->
+        <a href="{% url 'vms:patient-visitor' %}" class="card bg-success hoverable card-xl-stretch mb-xl-8">
+            <!--begin::Body-->
+            <div class="card-body">
+                <i class="ki-outline ki-briefcase text-white fs-2x ms-n1"></i>
+                <div class="text-white fw-bold fs-2 mb-2 mt-5">Patient Visitor</div>
+                <div class="fw-semibold text-white">Checkin Patient Visitors List</div>
+            </div>
+            <!--end::Body-->
+        </a>
+        <!--end::Statistics Widget 5-->
+    </div>
+    <div class="col-xl-2">
+        <!--begin::Statistics Widget 5-->
+        <a href="{% url 'vms:business-visitor' %}" class="card bg-info hoverable card-xl-stretch mb-5 mb-xl-8">
+            <!--begin::Body-->
+            <div class="card-body">
+                <i class="ki-outline ki-chart-pie-simple text-white fs-2x ms-n1"></i>
+                <div class="text-white fw-bold fs-2 mb-2 mt-5">Business Visitor</div>
+                <div class="fw-semibold text-white">Visitor List</div>
+            </div>
+            <!--end::Body-->
+        </a>
+        <!--end::Statistics Widget 5-->
+    </div>
+    <div class="col-xl-2">
+        <!--begin::Statistics Widget 5-->
+        <a href="{% url 'vms:business-visitor-checkin' %}" class="card bg-success hoverable card-xl-stretch mb-5 mb-xl-8">
+            <!--begin::Body-->
+            <div class="card-body">
+                <i class="ki-outline ki-chart-pie-simple text-white fs-2x ms-n1"></i>
+                <div class="text-white fw-bold fs-2 mb-2 mt-5">Business Visitor</div>
+                <div class="fw-semibold text-white">Checkin Business Visitors List</div>
+            </div>
+            <!--end::Body-->
+        </a>
+        <!--end::Statistics Widget 5-->
+    </div>
+</div>
+<!--end::Row-->
+<h1>Patient Room Details</h1>
+<!--begin::Row-->
+<div class="row g-5 g-xl-8">
+    <div class="col-xl-2">
+        <!--begin::Statistics Widget 5-->
+        <a href="{% url 'vms:patient-home' %}" class="card bg-dark hoverable card-xl-stretch mb-xl-8">
+            <!--begin::Body-->
+            <div class="card-body">
+                <i class="ki-outline ki-cheque text-gray-100 fs-2x ms-n1"></i>
+                <div class="text-gray-100 fw-bold fs-2 mb-2 mt-5">Patient Room</div>
+                <div class="fw-semibold text-gray-100">Room List</div>
+            </div>
+            <!--end::Body-->
+        </a>
+        <!--end::Statistics Widget 5-->
+    </div>
+    <div class="col-xl-2">
+        <!--begin::Statistics Widget 5-->
+        <a href="{% url 'vms:upload-patient-room' %}" class="card bg-muted hoverable card-xl-stretch mb-xl-8">
+            <!--begin::Body-->
+            <div class="card-body">
+                <i class="ki-outline ki-chart-simple text-primary fs-2x ms-n1"></i>
+                <div class="text-gray-900 fw-bold fs-2 mb-2 mt-5">Patient Room Update</div>
+                <div class="fw-semibold text-gray-400">Update/Upload List</div>
+            </div>
+            <!--end::Body-->
+        </a>
+        <!--end::Statistics Widget 5-->
+    </div>
+</div>
+<!--end::Row-->
+
+</div>
+
+{% endblock content %}

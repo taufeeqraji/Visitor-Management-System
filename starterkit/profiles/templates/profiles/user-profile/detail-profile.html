@@ -1,0 +1,213 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate 'Profile Details' %}
+{% endblock %}
+
+{% block content %}
+  <!-- begin::Wrapper container -->
+  <div class="app-container container-xxl">
+    <!-- begin::Main -->
+    <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
+      <!-- begin::Content wrapper -->
+      <div class="d-flex flex-column flex-column-fluid">
+        <!-- begin::Content -->
+        <div id="kt_app_content" class="app-content flex-column-fluid">
+          <!-- begin::Layout -->
+          <div class="d-flex flex-column flex-lg-row">
+            <!-- begin::Sidebar -->
+            <div class="flex-column flex-lg-row-auto w-lg-250px w-xl-350px mb-10">
+              <!-- begin::Card -->
+              <div class="card mb-5 mb-xl-8">
+                <!-- begin::Card body -->
+                <div class="card-body">
+                  <!-- begin::Summary -->
+                  <!-- begin::User Info -->
+                  <div class="d-flex flex-center flex-column py-5">
+                    <!-- begin::Avatar -->
+                    <div class="symbol symbol-100px symbol-circle mb-7">
+                      <img src="{{ profile.user_photo.url }}" alt="image" />
+                    </div>
+                    <!-- end::Avatar -->
+                    <!-- begin::Name -->
+                    <a href="#" class="fs-3 text-hover-primary fw-bold mb-3
+                            {% if profile.profile_status == 'Active' %}
+                                text-success
+                            {% elif profile.profile_status == 'In-Active' %}
+                                text-danger-800
+                            {% elif profile.profile_status == 'Blacklist' %}
+                                text-dark-800
+                            {% else %}
+                                text-gray-800
+                            {% endif %}
+                    ">{{ profile.profile_status }}</a>
+                    <!-- end::Name -->
+                    <!-- begin::Name -->
+                    <a href="#" class="fs-3 text-gray-800 text-hover-primary fw-bold mb-3">{{ profile.user_fullname }}</a>
+                    <!-- end::Name -->
+                    <!-- begin::Position -->
+                    <div class="mb-9">
+                      <!-- begin::Badge -->
+                      <div class="badge badge-lg badge-light-primary d-inline">{{ profile.user_title }}</div>
+                      <!-- begin::Badge -->
+                    </div>
+                    <!-- end::Position -->
+                  </div>
+                  <!-- end::User Info -->
+                  <!-- end::Summary -->
+                  <!-- begin::Details toggle -->
+                  <div class="d-flex flex-stack fs-4 py-3">
+                    <div class="fw-bold rotate collapsible" data-bs-toggle="collapse" href="#kt_user_view_details" role="button" aria-expanded="false" aria-controls="kt_user_view_details">
+                      Details
+                      <span class="ms-2 rotate-180"><i class="ki-outline ki-down fs-3"></i></span>
+                    </div>
+                    <span data-bs-toggle="tooltip" data-bs-trigger="hover" title="Edit customer details">{% if user.is_authenticated %} <a href="{% url 'profiles:profile-update' user.userprofile.pk %}" class="btn btn-sm btn-light-primary">Edit Profile</a> {% endif %}</span>
+                  </div>
+                  <!-- end::Details toggle -->
+                  <div class="separator"></div>
+                  <!-- begin::Details content -->
+                  <div id="kt_user_view_details" class="collapse show">
+                    <div class="pb-5 fs-6">
+                      <!-- begin::Details item -->
+                      <div class="fw-bold mt-5">Employee ID</div>
+                      <div class="text-gray-600">{{ profile.user_id }}</div>
+                      <!-- end::Details item -->
+                      <!-- begin::Details item -->
+                      <div class="fw-bold mt-5">Company ID</div>
+                      <div class="text-gray-600">{{ profile.company_id }}</div>
+                      <!-- end::Details item -->
+                      <!-- begin::Details item -->
+                      <div class="fw-bold mt-5">Email</div>
+                      <div class="text-gray-600">
+                        <a href="#" class="text-gray-600 text-hover-primary">{{ profile.user_email }}</a>
+                      </div>
+                      <!-- end::Details item -->
+                      <!-- begin::Details item -->
+                      <div class="fw-bold mt-5">Contact</div>
+                      <div class="text-gray-600">{{ profile.user_contact }}</div>
+                      <!-- end::Details item -->
+                      <!-- begin::Details item -->
+                      <div class="fw-bold mt-5">Emergency Contact</div>
+                      <div class="text-gray-600">{{ profile.emergency_contact }}</div>
+                      <!-- end::Details item -->
+                      <!-- begin::Details item -->
+                      <div class="fw-bold mt-5">Last Login</div>
+                      <div class="text-gray-600">{{ user.last_login }}</div>
+                      <!-- end::Details item -->
+                    </div>
+                  </div>
+                  <!-- end::Details content -->
+                </div>
+                <!-- end::Card body -->
+              </div>
+              <!-- end::Card -->
+            </div>
+            <!-- end::Sidebar -->
+            <!-- begin::Content -->
+            <div class="flex-lg-row-fluid ms-lg-15">
+              <!-- begin:::Tabs -->
+              <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-semibold mb-8">
+                <!-- begin:::Tab item -->
+                <li class="nav-item">
+                  <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_user_view_overview_security">Overview</a>
+                </li>
+                <!-- end:::Tab item -->
+                <!-- begin:::Tab item -->
+                <li class="nav-item ms-auto">
+                  <!-- begin::Action menu -->
+                  {% if user.is_authenticated %} <a href="{% url 'profiles:profile-update' user.userprofile.pk %}" class="btn btn-primary ps-7">Edit<i class="ki-outline ki-down fs-2 me-0"></i></a>{% endif %}
+
+                  <!-- end::Menu -->
+                </li>
+                <!-- end:::Tab item -->
+              </ul>
+              <!-- end:::Tabs -->
+              <!-- begin:::Tab content -->
+              <div class="tab-content" id="myTabContent">
+                <!-- begin:::Tab pane -->
+                <div class="tab-pane fade show active" id="kt_user_view_overview_security" role="tabpanel">
+                  <!-- begin::Card -->
+                  <div class="card pt-4 mb-6 mb-xl-9">
+                    <!-- begin::Card header -->
+                    <div class="card-header border-0">
+                      <!-- begin::Card title -->
+                      <div class="card-title">
+                        <h2>Profile</h2>
+                      </div>
+                      <!-- end::Card title -->
+                    </div>
+                    <!-- end::Card header -->
+                    <!-- begin::Card body -->
+                    <div class="card-body pt-0 pb-5">
+                      <!-- begin::Table wrapper -->
+                      <div class="table-responsive">
+                        <!-- begin::Table -->
+                        <table class="table align-middle table-row-dashed gy-5" id="kt_table_users_login_session">
+                          <tbody class="fs-6 fw-semibold text-gray-600">
+                            <tr>
+                                <td>Username</td>
+                                <td>{{ profile.username }}</td>
+                                <td class="text-end"></td>
+                              </tr>
+                              <tr>
+                                <td>Password</td>
+                                <td> ****** </td>
+                                <td type="password" class="password"></td>
+                              </tr>
+                              <tr>
+                                <td>First Name</td>
+                                <td>{{ user.first_name }}</td>
+                                <td class="text-end"></td>
+                              </tr>
+                              <tr>
+                                <td>Last name</td>
+                                <td>{{ user.last_name }}</td>
+                                <td class="text-end"></td>
+                              </tr>
+                            <tr>
+                              <td>Company</td>
+                              <td>{{ profile.company_name }}</td>
+                              <td class="text-end"></td>
+                            </tr>
+                            <tr>
+                              <td>Department</td>
+                              <td>{{ profile.department_name }}</td>
+                            </tr>
+                            <tr>
+                              <td>Gender</td>
+                              <td>{{ profile.gender }}</td>
+                              <td class="text-end"></td>
+                            </tr>
+                            <tr>
+                                <td>User Created </td>
+                                <td>{{ profile.created }}</td>
+                                <td class="text-end"></td>
+                              </tr>
+                          </tbody>
+                        </table>
+                        <!-- end::Table -->
+                      </div>
+                      <!-- end::Table wrapper -->
+                    </div>
+                    <!-- end::Card body -->
+                  </div>
+                  <!-- end::Card -->
+                </div>
+                <!-- end:::Tab pane -->
+              </div>
+              <!-- end:::Tab content -->
+            </div>
+            <!-- end::Content -->
+          </div>
+          <!-- end::Layout -->
+        </div>
+        <!-- end::Content -->
+      </div>
+      <!-- end::Content wrapper -->
+    </div>
+    <!-- end:::Main -->
+  </div>
+  <!-- end::Wrapper container -->
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block title %}{% translate "Caretaker Home" %}{% endblock %}
+
+{% block content %}
+
+<!-- List view on home for busniess visitors -->
+{% include 'vms/caretaker/list-caretaker.html' %}
+
+
+{% endblock content %}

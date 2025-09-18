@@ -1,0 +1,150 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate 'Add Patient Visitor' %}
+{% endblock %}
+
+{% block content %}
+
+  <div class="d-flex justify-content-center mt-3">
+    <div class="border border-primary rounded border-1 mw-850px bg-white">
+      <!-- begin:Form -->
+      <form id="patient-visitor-form" class="form p-20" action="{% url 'vms:add-patient-visitor' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!-- begin::Heading -->
+        <div class="mb-13 text-center">
+          <!-- begin::Title -->
+          <h1 class="mb-3">Add Patient Visitor</h1>
+          <!-- end::Title -->
+          <!-- begin::Description -->
+          <div class="text-muted fw-semibold fs-5">If you need more info, please call Etx 8880.</div>
+          <!-- end::Description -->
+        </div>
+        <!-- end::Heading -->
+        <!-- begin::Input group -->
+        <div class="row g-9 mb-8">
+          <div class="col-md-4 fv-row fv-row">
+            <!-- begin::Label -->
+            <label class="d-flex align-items-center fs-6 fw-semibold mb-2">
+              <span class="required">Visitor Name</span>
+              <span class="ms-1" data-bs-toggle="tooltip" title="Specify a visitor name for future usage and reference"><i class="ki-outline ki-information-5 text-gray-500 fs-6"></i></span>
+            </label>
+            <!-- end::Label -->
+            {{ form.visitor_name }}
+          </div>
+          <div class="col-md-4 fv-row fv-row">
+            <!-- begin::Label -->
+            <label class="d-flex align-items-center fs-6 fw-semibold mb-2">
+              <span class="required">Visitor Contact</span>
+              <span class="ms-1" data-bs-toggle="tooltip" title="Specify visitor contact for future usage and reference"><i class="ki-outline ki-information-5 text-gray-500 fs-6"></i></span>
+            </label>
+            <!-- end::Label -->
+            {{ form.visitor_contact }}
+          </div>
+          <div class="col-md-4 fv-row fv-row">
+            <!-- begin::Label -->
+            <label class="d-flex align-items-center fs-6 fw-semibold mb-2">
+              <span class="required">Visiting Area</span>
+              <span class="ms-1" data-bs-toggle="tooltip" title="Specify visitor contact for future usage and reference"><i class="ki-outline ki-information-5 text-gray-500 fs-6"></i></span>
+            </label>
+            <!-- end::Label -->
+            {{ form.visiting_area }}
+          </div>
+        </div>
+        <!-- end::Input group -->
+        <!-- begin::Input group -->
+        <div class="row g-9 mb-8">
+          <!-- begin::Col -->
+          <div class="col-md-4 fv-row">
+            <label class="required fs-6 fw-semibold mb-2">Visitor Relation</label>
+            {{ form.visitor_relation }}
+          </div>
+          <!-- begin::Col -->
+          <div class="col-md-4 fv-row">
+            <label class="required fs-6 fw-semibold mb-2">Received ID</label>
+            {{ form.receive_id }}
+          </div>
+          <!-- end::Col -->
+          <!-- begin::Col -->
+          <div class="col-md-4 fv-row">
+            <label class="required fs-6 fw-semibold mb-2">Issued Card Type</label>
+            {{ form.issued_card }}
+          </div>
+          <!-- end::Col -->
+        </div>
+        <!-- end::Input group -->
+        <!-- begin::Input group -->
+        <div class="row g-9 mb-8">
+          <div class="col-md-4 fv-row">
+            <!-- begin::Label -->
+            <label class="d-flex align-items-center fs-6 fw-semibold mb-2">
+              <span class="required">Issued card Number</span>
+              <span class="ms-1" data-bs-toggle="tooltip" title="Specify issued card number for future usage and reference"><i class="ki-outline ki-information-5 text-gray-500 fs-6"></i></span>
+            </label>
+            <!-- end::Label -->
+            {{ form.issued_card_number }}
+          </div>
+          <!-- begin::Col -->
+          <div class="col-md-4 fv-row">
+            <label class="required fs-6 fw-semibold mb-2">Checkin</label>
+            <!-- begin::Input -->
+            <div class="position-relative d-flex align-items-center">
+              <!-- begin::Icon -->
+              {% getIcon 'calendar-8' 'fs-2 position-absolute mx-4' %}
+              <!-- end::Icon -->
+              <!-- begin::Datepicker -->
+              {{ form.visitor_checkin }}
+              <!-- end::Datepicker -->
+            </div>
+            <!-- end::Input -->
+          </div>
+          <!-- end::Col -->
+          <div class="col-md-4 fv-row">
+            <label class="fs-6 fw-semibold mb-2">Checkout</label>
+            <!-- begin::Input -->
+            <div class="position-relative d-flex align-items-center">
+              <!-- begin::Icon -->
+              {% getIcon 'calendar-8' 'fs-2 position-absolute mx-4' %}
+              <!-- end::Icon -->
+              <!-- begin::Datepicker -->
+              {{ form.visitor_checkout }}
+              <!-- end::Datepicker -->
+            </div>
+            <!-- end::Input -->
+          </div>
+          <!-- end::Col -->
+        </div>
+        <div class="row g-9 mb-8">
+          <!-- begin::Col -->
+          <div class="col-md-4 fv-row">
+            <!-- begin::Label -->
+            <label class="d-flex align-items-center fs-6 fw-semibold mb-2">
+              <span class="">Attachment</span>
+              <span class="ms-1" data-bs-toggle="tooltip" title="Attach image only e.g. jpb, png"><i class="ki-outline ki-information-5 text-gray-500 fs-6"></i></span>
+            </label>
+            <!-- end::Label -->
+            {{ form.attachment }}
+          </div>
+          <!-- begin::Col -->
+          <div class="col-md-8 fv-row">
+            <label class="fs-6 fw-semibold mb-2">Visitor Remarks</label>
+            {{ form.remarks }}
+          </div>
+          <!-- end::Col -->
+        </div>
+
+        <span class="badge badge-light-danger mb-2"> {{form.non_field_errors}} </span>
+        <!-- end::Input group -->
+        <div class="text-center">
+          <a href="{% url 'vms:patient-visitor' %}" class="btn btn-light btn-active-light-danger me-2">Discard</a>
+          <button data-bs-toggle="modal" data-bs-target="#visitor_limit_modal" type="submit" class="btn btn-primary">Add Visitor</button>
+        </div>
+      </form>
+      <!-- end:Form -->
+    </div>
+  </div>
+
+{% endblock %}
+

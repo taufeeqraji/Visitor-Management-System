@@ -1,0 +1,13 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block title %}{% translate "Patient Visitor Home" %}{% endblock %}
+
+{% block content %}
+
+<!-- List view on home for busniess visitors -->
+{% include 'vms/patientvisitor/list-patientvisitor.html' %}
+
+
+{% endblock content %}

@@ -1,0 +1,15 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block title %}{% translate "Delete Patient Visitor" %}{% endblock %}
+
+{% block content %}
+<h2 class="mt-3">Confirm Delete</h2>
+<p>Are you sure you want to delete "{{ object }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Confirm</button>
+    <a href="{% url 'vms:patient-visitor' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock content %}

@@ -1,0 +1,91 @@
+<!-- begin::Tables Widget 11 -->
+<div class="card mb-5 mb-xl-8">
+  <!-- begin::Header -->
+  <div class="card-header border-0 pt-5">
+    <h3 class="card-title align-items-start flex-column">
+      <span class="card-label fw-bold fs-3 mb-1">Patient caretaker List</span>
+      <span class="text-muted mt-1 fw-semibold fs-7">Total caretakers</span>
+    </h3>
+    <div class="card-toolbar">
+      <a href="{% url 'vms:add-caretaker' %}" class="btn btn-bg fw-bold btn-primary">Add caretaker</a>
+    </div>
+  </div>
+  <!-- end::Header -->
+  <!-- begin::Body -->
+  <div class="card-body py-3">
+    <!-- begin::Table container -->
+    <div class="table-responsive">
+      <!-- begin::Table -->
+      <table class="table align-middle gs-0 gy-4" id="caretaker_table">
+          <!-- begin::Table head -->
+          <thead>
+            <tr class="fw-bold text-muted bg-light">
+              <th class="min-w-125px">Name/Status</th>
+              <th class="min-w-125px">Visiting Area/Relation</th>
+              <th class="min-w-125px">Received ID/Contact</th>
+              <th class="min-w-125px">Issued card/Number</th>
+              <th class="min-w-150px">Checkin</th>
+              <th class="min-w-150px">Checkout</th>
+              <th class="min-w-100px rounded-end">Actions</th>
+            </tr>
+          </thead>
+          <!-- end::Table head -->
+          <!-- begin::Table body -->
+          <tbody>
+            {% for caretaker in caretaker_list %}
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <div class="symbol symbol-50px me-5">
+                      <img src="{{ caretaker.attachment.url }}" class="" alt="" />
+                    </div>
+                    <div class="d-flex justify-content-start flex-column">
+                      <a href="#" class="text-gray-900 fw-bold text-hover-primary mb-1 fs-6">{{ caretaker.caretaker_name }}</a>
+                      <span class="badge fs-7 fw-bold
+                        {% if caretaker.caretaker_status == 'In' %}
+                          badge-light-success
+                        {% elif caretaker.caretaker_status == 'Out' %}
+                          badge-light-danger
+                        {% else %}
+                          badge-light-secondary
+                        {% endif %}">
+                        {{ caretaker.caretaker_status }}
+                      </span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <a href="#" class="text-gray-900 fw-bold text-hover-primary d-block mb-1 fs-6">{{ caretaker.visiting_area }}</a>
+                  <span class="text-muted fw-semibold text-muted d-block fs-7">{{ caretaker.caretaker_relation }}</span>
+                </td>
+                <td>
+                  <a href="#" class="text-gray-900 fw-bold text-hover-primary d-block mb-1 fs-6">{{ caretaker.receive_id }}</a>
+                  <span class="text-muted fw-semibold text-muted d-block fs-7">{{ caretaker.caretaker_contact }}</span>
+                </td>
+                <td>
+                  <a href="#" class="text-gray-900 fw-bold text-hover-primary d-block mb-1 fs-6">{{ caretaker.issued_card }}</a>
+                  <span class="text-muted fw-semibold text-muted d-block fs-7">{{ caretaker.issued_card_number }}</span>
+                </td>
+                <td>
+                  <span class="text-gray-900 fw-bold text-hover-primary d-block mb-1 fs-6">{{ caretaker.visitor_checkin }}</span>
+                </td>
+                <td>
+                  <span class="text-gray-900 fw-bold text-hover-primary d-block mb-1 fs-6">{{ caretaker.visitor_checkout }}</span>
+                </td>
+                <td class="">
+                  <a class="btn btn-light-primary hover-elevate-up btn-sm px-4" name="update" href="{% url 'vms:update-caretaker' caretaker.id %}">Update</a>
+                  <a class="btn btn-light-secondary hover-elevate-down btn-sm px-4" name="update" href="{% url 'vms:duplicate-caretaker' caretaker.id %}">Duplicate</a>
+                  <a class="btn btn-light-danger hover-elevate-up btn-sm px-4" name="update" href="{% url 'vms:delete-caretaker' caretaker.id %}">Delete</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+          <!-- end::Table body -->
+      </table>
+      <!-- end::Table -->
+    </div>
+    <!-- end::Table container -->
+  </div>
+  <!-- begin::Body -->
+</div>
+<!-- end::Tables Widget 11 -->

@@ -1,0 +1,83 @@
+
+<div id="kt_app_content" class="app-content flex-column-fluid">
+    <!--begin::Content container-->
+    <div id="kt_app_content_container" class="app-container container-fluid">
+        <!--begin::Card-->
+        <div class="card">
+            {% include './table-header.html' %}
+            <!--begin::Card body-->
+            <div class="card-body pt-0">
+                <!--begin::Table-->
+                <div class="table-responsive">
+                <table class="table align-middle table-row-dashed fs-6 gy-3" id="patient_room_table">
+                    <thead>
+                        <tr class="fw-bold text-muted bg-light">
+                            <th class="min-w-100px">Location</th>
+                            <th class="min-w-50px">Floor</th>
+                            <th class="min-w-50px">Room number</th>
+                            <th class="min-w-100px">Room Type</th>
+                            <th class="min-w-100px">Room Status</th>
+                            <th class="min-w-125px">Patient MRN</th>
+                            <th class="min-w-125px">Patient Name</th>
+                            <th class="min-w-125px">Patient Age</th>
+                            <th class="min-w-125px">Patient Nationality</th>
+                            <th class="min-w-125px">Visitors Allowed</th>
+                            <th class="min-w-125px">Remarks</th>
+                            <th class="min-w-125px">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="fw-semibold text-gray-600">
+                        {% for patientroom in room_list %}
+                        <tr>
+                            <td>
+                               <span class="text-gray-800 text-hover-primary mb-1">{{ patientroom.location }}</span>
+                            </td>
+                            <td>
+                                <span class="text-gray-800 text-hover-primary mb-1">{{ patientroom.floor }}</span>
+                            </td>
+                            <td>
+                                <span class="text-gray-600 text-hover-primary mb-1">{{ patientroom.room_number }}</span>
+                            </td>
+                            <td>
+                                <span class="text-gray-800 text-hover-primary mb-1">{{ patientroom.room_type }}</span>
+                            </td>
+                            <td>
+                                <span class="text-gray-800 text-hover-primary mb-1">{{ patientroom.room_status }}</span>
+                            </td>
+                            <td>
+                                <span class="text-gray-800 text-hover-primary mb-1">{{ patientroom.patient_MRN }}</span>
+                            </td>
+                            <td>
+                                <span class="text-gray-800 text-hover-primary mb-1">{{ patientroom.patient_name }}</span>
+                            </td>
+                            <td>
+                                <span class="text-gray-800 text-hover-primary mb-1">{{ patientroom.patient_age }}</span>
+                            </td>
+                            <td>
+                                <span class="text-gray-800 text-hover-primary mb-1">{{ patientroom.nationality }}</span>
+                            </td>
+                            <td>
+                                <span class="text-gray-800 text-hover-primary mb-1">{{ patientroom.visitor_allowed }}</span>
+                            </td>
+                            <td>
+                                <span class="text-gray-800 text-hover-primary mb-1">{{ patientroom.patient_remarks }}</span>
+                            </td>
+                            <td class="">
+                                <!-- <a class="btn btn-bg-light btn-color-muted btn-active-color-primary btn-sm px-4 me-2" name="delete" value="{{ patientroom.id }}">View</a> -->
+                                <a class="btn btn-bg-light btn-color-muted btn-active-color-primary btn-sm px-4" name="update" href="{% url 'vms:update-patient-room' patientroom.id %}">Update</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <!--end::Table-->
+                </div>
+            </div>
+            <!--end::Card body-->
+        </div>
+        <!--end::Card-->
+    </div>
+    <!--end::Content container-->
+
+</div>
+
